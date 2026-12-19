@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorting Algorithm Visualizer</title>
+  <!-- Yahan alag CSS file link ki gayi hai -->
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <!-- Top Navigation Menu -->
+  <nav class="navbar">
+    <div class="nav-brand">SortViz <span>DSA</span></div>
+    <ul class="nav-links">
+      <li><a href="#visualizer" class="nav-link active" data-tab="visualizer">Visualizer</a></li>
+      <li><a href="#algorithms" class="nav-link" data-tab="algorithms">Algorithms & Complexity</a></li>
+      <li><a href="#guide" class="nav-link" data-tab="guide">How to Use</a></li>
+      <li><a href="#about" class="nav-link" data-tab="about">About Project</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <!-- TAB 1: VISUALIZER -->
+    <section id="visualizer" class="tab-section active">
+      <header>
+        <h1>Sorting Algorithm Visualizer</h1>
+        <p>Interactive Array Box Visualization for Data Structures & Algorithms</p>
+      </header>
+
+      <div class="controls-card">
+        <div class="input-group">
+          <input
+            type="text"
+            id="customInput"
+            placeholder="Enter numbers (e.g., 45, 12, 89, 5, 33, 71)"
+          />
+          <button id="loadBtn" class="btn primary">Load Array</button>
+          <button id="randomBtn" class="btn secondary">Random Array</button>
+        </div>
+
+        <div class="algo-group">
+          <button class="btn algo-btn" data-algo="bubble">Bubble Sort</button>
+          <button class="btn algo-btn" data-algo="selection">Selection Sort</button>
+          <button class="btn algo-btn" data-algo="insertion">Insertion Sort</button>
+          <button class="btn algo-btn" data-algo="merge">Merge Sort</button>
+          <button class="btn algo-btn" data-algo="quick">Quick Sort</button>
+          <button class="btn algo-btn" data-algo="heap">Heap Sort</button>
+        </div>
+
+        <div class="slider-group">
+          <label for="speedSlider">Animation Speed:</label>
+          <input type="range" id="speedSlider" min="50" max="1000" value="400" />
+          <span id="speedValue">Medium</span>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat">Algorithm: <strong id="algoName">None</strong></div>
+        <div class="stat">Time Complexity: <strong id="complexity">-</strong></div>
+        <div class="stat">Comparisons: <strong id="compCount">0</strong></div>
+        <div class="stat">Swaps / Writes: <strong id="swapCount">0</strong></div>
+      </div>
+
+      <div class="legend">
+        <span><i class="dot default"></i> Unsorted</span>
+        <span><i class="dot compare"></i> Comparing</span>
+        <span><i class="dot swap"></i> Swapping / Updating</span>
+        <span><i class="dot sorted"></i> Sorted</span>
+      </div>
+
+      <div id="arrayContainer" class="array-container"></div>
+
+      <div id="statusText" class="status-text">
+        Enter custom numbers or click "Random Array", then choose a sorting algorithm!
+      </div>
+    </section>
+
+    <!-- TAB 2: ALGORITHMS & COMPLEXITY -->
+    <section id="algorithms" class="tab-section">
+      <div class="info-card">
+        <h2>Sorting Algorithms & Complexity Comparison</h2>
+        <p class="subtitle">Quick reference for Data Structures & Algorithms (DSA) Viva</p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Algorithm</th>
+                <th>Best Case</th>
+                <th>Average Case</th>
+                <th>Worst Case</th>
+                <th>Space</th>
+                <th>Key Idea</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bubble Sort</strong></td>
+                <td>Ω(n)</td>
+                <td>Θ(n²)</td>
+                <td>O(n²)</td>
+                <td>O(1)</td>
+                <td>Repeatedly swaps adjacent elements if they are in the wrong order.</td>
+              </tr>
+              <tr>
+                <td><strong>Selection Sort</strong></td>
+                <td>Ω(n²)</td>
+                <td>Θ(n²)</td>
+                <td>O(n²)</td>
+                <td>O(1)</td>
+                <td>Finds the minimum element from unsorted part and places it at the beginning.</td>
+              </tr>
+              <tr>
+                <td><strong>Insertion Sort</strong></td>
+                <td>Ω(n)</td>
+                <td>Θ(n²)</td>
+                <td>O(n²)</td>
+                <td>O(1)</td>
+                <td>Builds the sorted array one item at a time by shifting larger elements right.</td>
+              </tr>
+              <tr>
+                <td><strong>Merge Sort</strong></td>
+                <td>Ω(n log n)</td>
+                <td>Θ(n log n)</td>
+                <td>O(n log n)</td>
+                <td>O(n)</td>
+                <td>Divide & Conquer: splits array into halves, sorts them, and merges back.</td>
+              </tr>
+              <tr>
+                <td><strong>Quick Sort</strong></td>
+                <td>Ω(n log n)</td>
+                <td>Θ(n log n)</td>
+                <td>O(n²)</td>
+                <td>O(log n)</td>
+                <td>Picks a pivot element and partitions smaller elements left, larger right.</td>
+              </tr>
+              <tr>
+                <td><strong>Heap Sort</strong></td>
+                <td>Ω(n log n)</td>
+                <td>Θ(n log n)</td>
+                <td>O(n log n)</td>
+                <td>O(1)</td>
+                <td>Converts array into a Max-Heap and extracts the largest element repeatedly.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HOW TO USE -->
+    <section id="guide" class="tab-section">
+      <div class="info-card">
+        <h2>How to Use the Visualizer</h2>
+        <ul class="guide-list">
+          <li><strong>Step 1 — Input Data:</strong> Type 2 to 20 comma-separated numbers (e.g., <code>45, 12, 89, 5</code>) and click <strong>Load Array</strong>, or click <strong>Random Array</strong>.</li>
+          <li><strong>Step 2 — Adjust Speed:</strong> Use the slider to slow down animations for step-by-step study or speed them up.</li>
+          <li><strong>Step 3 — Choose Algorithm:</strong> Click any of the 6 sorting buttons to start the live box animation.</li>
+          <li><strong>Step 4 — Observe Colors:</strong> 
+            <span class="badge blue">Blue</span> = Unsorted, 
+            <span class="badge yellow">Yellow</span> = Comparing, 
+            <span class="badge red">Red</span> = Swapping, 
+            <span class="badge green">Green</span> = Sorted.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 4: ABOUT PROJECT -->
+   <!-- TAB 4: ABOUT PROJECT -->
+    <section id="about" class="tab-section">
+      <div class="info-card about-card">
+        <div class="about-header">
+          <h2>About SortViz DSA</h2>
+          <span class="version-badge">Algorithm Visualization Tool</span>
+        </div>
+
+        <p class="about-intro">
+          <strong>SortViz DSA (Interactive Sorting Algorithm Visualizer)</strong> is an educational web application developed to help learners visualize and understand how fundamental sorting algorithms organize data step by step. By converting abstract array operations into real-time animated boxes, it makes algorithmic logic intuitive and easy to trace.
+        </p>
+
+        <div class="about-grid">
+          <div class="about-box">
+            <h3>📌 Why This Tool?</h3>
+            <p style="color: #cbd5e1; font-size: 0.95rem;">
+              Reading static pseudocode or textbook diagrams often makes it hard to grasp recursion, partitioning, and heap restructuring. This visualizer bridges the gap between theoretical time complexity and actual step-by-step execution on real datasets.
+            </p>
+          </div>
+
+          <div class="about-box">
+            <h3>⚙️ How It Works</h3>
+            <p style="color: #cbd5e1; font-size: 0.95rem;">
+              The engine uses asynchronous JavaScript (<code>async/await</code>) with controlled time delays to pause between element comparisons and swaps, allowing users to observe every state transition clearly at their chosen speed.
+            </p>
+          </div>
+
+          <div class="about-box">
+            <h3>✨ Core Capabilities</h3>
+            <ul>
+              <li><strong>6 Sorting Algorithms:</strong> Bubble, Selection, Insertion, Merge, Quick, and Heap Sort.</li>
+              <li><strong>Custom Array Testing:</strong> Supports user-defined comma-separated inputs alongside random array generation.</li>
+              <li><strong>Live Performance Metrics:</strong> Tracks real-time comparisons, swaps/writes, and asymptotic time complexities.</li>
+            </ul>
+          </div>
+
+          <div class="about-box">
+            <h3>🚀 Future Scope</h3>
+            <ul>
+              <li>Adding audio pitch feedback mapped to element values during comparisons and swaps.</li>
+              <li>Introducing a manual "Step-by-Step / Pause" mode for classroom demonstrations.</li>
+              <li>Expanding the visualizer to include Searching and Graph Traversal algorithms.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- Yahan alag JavaScript file link ki gayi hai -->
+  <script src="home.js"></script>
+</body>
+</html>
